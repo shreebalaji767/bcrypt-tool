@@ -7,14 +7,19 @@ A static, responsive browser utility for bcrypt password hashing.
 - **Hash verifier:** compare a candidate password against an existing bcrypt hash.
 - **Password maker:** generate random passwords with selectable character sets and length.
 - **Hash inspector:** view the bcrypt version, cost factor, embedded salt and hash length.
+- **Cost benchmark:** time a single hash at the selected cost factor on the current device.
+- **Password maker improvement:** guarantees at least one character from each selected character set, then securely shuffles the result.
 
 ## Privacy and implementation
 - Password hashing and comparison happen in the browser using [bcrypt.js 3.0.3](https://github.com/dcodeIO/bcrypt.js).
 - The application has no backend, database, analytics or password-submission endpoint.
 - Bcrypt's 72-byte UTF-8 input limit is checked before hashing and verification to avoid silent truncation.
 - Hash and compare use the asynchronous API so the page can remain responsive during work.
-- The password generator uses the browser Web Crypto API and rejection sampling to avoid modulo bias.
+- The password generator uses the browser Web Crypto API, rejection sampling to avoid modulo bias, and a cryptographically random shuffle. It includes at least one character from each enabled character set.
 - The pinned bcrypt.js UMD build is loaded from jsDelivr; an internet connection is needed to load it.
+
+## Performance benchmark
+The benchmark measures one bcrypt hash at the currently selected cost factor on the current device. It is a rough local comparison only; benchmark production settings on the actual server and under realistic load.
 
 ## GitHub Pages deployment
 1. Open **Settings → Pages** in this repository.
