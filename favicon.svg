@@ -5,6 +5,5 @@
       <stop offset="1" stop-color="#67dfcc"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="17" fill="#0b1424"/>
   <path d="M22 13h7v15h6V13h7v15h8v7h-8v16h-7V35h-6v16h-7V35h-8v-7h8z" fill="url(#g)"/>
 </svg>
